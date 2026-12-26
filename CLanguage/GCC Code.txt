@@ -1,0 +1,3 @@
+
+gcc filename.c (no space in between)
+./filename.exe (run the code to get exe file)
