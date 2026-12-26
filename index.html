@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ronak Rupela — Portfolio</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================
+       MINIMALIST MONOCHROME DESIGN SYSTEM
+       ========================================= */
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f7f7f7;
+      --surface: #ffffff;
+      --text: #111111;
+      --text-muted: #525252;
+      --border: #e5e5e5;
+      --border-strong: #111111;
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px -12px rgba(0, 0, 0, 0.08);
+      --shadow-card-hover: 0 4px 6px rgba(0, 0, 0, 0.04), 0 16px 32px -12px rgba(0, 0, 0, 0.14);
+    }
+
+    html.dark {
+      --bg: #0a0a0a;
+      --bg-subtle: #141414;
+      --surface: #111111;
+      --text: #f5f5f5;
+      --text-muted: #a3a3a3;
+      --border: #262626;
+      --border-strong: #f5f5f5;
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+      --shadow-card-hover: 0 6px 12px rgba(0, 0, 0, 0.5), 0 18px 36px -12px rgba(0, 0, 0, 0.8);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Clean Monochrome Card with Subtle 3D Elevation */
+    .mono-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.22s ease,
+                  border-color 0.22s ease,
+                  background-color 0.25s ease;
+      transform: translateZ(0);
+    }
+
+    .mono-card-interactive:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: var(--text-muted);
+    }
+
+    /* Subtle 3D Tactile Monochrome Buttons */
+    .btn-mono {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.16s ease,
+                  background-color 0.16s ease,
+                  border-color 0.16s ease;
+    }
+
+    .btn-mono-primary {
+      background-color: var(--text);
+      color: var(--bg);
+      border: 1px solid var(--text);
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.22);
+    }
+
+    html.dark .btn-mono-primary {
+      box-shadow: 0 3px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-mono-primary:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+
+    .btn-mono-primary:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-mono-secondary {
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 0 var(--border);
+    }
+
+    .btn-mono-secondary:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-strong);
+    }
+
+    .btn-mono-secondary:active {
+      transform: translateY(1px);
+      box-shadow: 0 0 0 var(--border);
+    }
+
+    /* Smooth, Glitch-Free 3D Elevation Page Transitions */
+    .stage-3d {
+      perspective: 1200px;
+    }
+
+    .page-section {
+      display: none;
+      opacity: 0;
+      transform: translateY(14px) translateZ(-12px);
+      will-change: transform, opacity;
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    .page-section.visible {
+      opacity: 1;
+      transform: translateY(0) translateZ(0);
+    }
+
+    /* Slide-Out Drawer */
+    #nav-drawer {
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      background-color: var(--surface);
+      border-left: 1px solid var(--border);
+    }
+
+    #nav-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-link {
+      color: var(--text-muted);
+      border-radius: 0.5rem;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .drawer-link:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text);
+    }
+
+    .drawer-link.active {
+      background-color: var(--text);
+      color: var(--bg);
+      font-weight: 600;
+    }
+
+    /* Toast */
+    #toast {
+      transform: translateY(130%);
+      opacity: 0;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    #toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Lightbox */
+    #lightbox {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    #lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+  <!-- =====================================
+       PERSISTENT TOP NAVIGATION BAR
+       ===================================== -->
+  <header class="sticky top-0 z-40 w-full border-b border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur-sm">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <!-- Minimal Monochrome Brand -->
+      <button
+        data-nav="home"
+        class="text-base sm:text-lg font-bold tracking-tight text-[var(--text)] hover:opacity-75 transition cursor-pointer"
+      >
+        Ronak Rupela
+      </button>
+
+      <!-- Right Controls: Theme Toggle + 3-Line Menu -->
+      <div class="flex items-center gap-2.5">
+        <button
+          id="theme-toggle-btn"
+          aria-label="Toggle dark or light theme"
+          class="h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-xs font-semibold flex items-center gap-2 hover:border-[var(--border-strong)] transition cursor-pointer"
+        >
+          <span id="theme-icon">☾</span>
+          <span id="theme-label" class="hidden sm:inline">Dark</span>
+        </button>
+
+        <button
+          id="menu-toggle-btn"
+          aria-label="Open navigation menu"
+          class="w-10 h-10 rounded-lg border border-[var(--border)] bg-[var(--surface)] flex flex-col items-center justify-center gap-1.5 hover:border-[var(--border-strong)] transition cursor-pointer"
+        >
+          <span class="block w-4.5 w-5 h-0.5 bg-[var(--text)]"></span>
+          <span class="block w-5 h-0.5 bg-[var(--text)]"></span>
+          <span class="block w-5 h-0.5 bg-[var(--text)]"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Drawer Backdrop -->
+  <div
+    id="drawer-backdrop"
+    class="fixed inset-0 bg-black/40 z-40 hidden opacity-0 transition-opacity duration-200"
+  ></div>
+
+  <!-- Slide-Out 3-Line Navigation Drawer -->
+  <aside
+    id="nav-drawer"
+    class="fixed top-0 right-0 h-full w-72 sm:w-80 z-50 p-6 flex flex-col justify-between overflow-y-auto shadow-2xl"
+  >
+    <div>
+      <div class="flex items-center justify-between pb-5 mb-5 border-b border-[var(--border)]">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full overflow-hidden border border-[var(--border)] bg-[var(--bg-subtle)]">
+            <img data-profile-img src="" alt="Ronak Rupela" class="w-full h-full object-cover" />
+          </div>
+          <div>
+            <p class="text-sm font-bold leading-tight">Ronak Rupela</p>
+            <p class="text-xs text-[var(--text-muted)]">BCA + MCA Integrated</p>
+          </div>
+        </div>
+        <button
+          id="menu-close-btn"
+          aria-label="Close menu"
+          class="w-8 h-8 rounded-md border border-[var(--border)] flex items-center justify-center text-sm hover:border-[var(--border-strong)] cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <nav class="space-y-1" id="drawer-nav">
+        <button data-nav="home" class="drawer-link w-full px-3.5 py-2.5 text-left text-sm cursor-pointer">Home</button>
+        <button data-nav="about" class="drawer-link w-full px-3.5 py-2.5 text-left text-sm cursor-pointer">About</button>
+        <button data-nav="skills" class="drawer-link w-full px-3.5 py-2.5 text-left text-sm cursor-pointer">Skills</button>
+        <button data-nav="certificates" class="drawer-link w-full px-3.5 py-2.5 text-left text-sm cursor-pointer">Certificates</button>
+        <button data-nav="projects" class="drawer-link w-full px-3.5 py-2.5 text-left text-sm cursor-pointer">Projects</button>
+        <button data-nav="github" class="drawer-link w-full px-3.5 py-2.5 text-left text-sm cursor-pointer">Github</button>
+        <button data-nav="future" class="drawer-link w-full px-3.5 py-2.5 text-left text-sm cursor-pointer">Future</button>
+        <button data-nav="career" class="drawer-link w-full px-3.5 py-2.5 text-left text-sm cursor-pointer">Career</button>
+        <button data-nav="gallery" class="drawer-link w-full px-3.5 py-2.5 text-left text-sm cursor-pointer">Gallery</button>
+        <button data-nav="contact" class="drawer-link w-full px-3.5 py-2.5 text-left text-sm cursor-pointer">Contact</button>
+      </nav>
+    </div>
+
+    <div class="pt-5 mt-6 border-t border-[var(--border)] text-xs text-[var(--text-muted)] space-y-2">
+      <p class="font-medium text-[var(--text)]">Skills which changes the world.</p>
+      <div class="flex items-center gap-4">
+        <a data-email-link href="mailto:ronakrupela@example.com" class="hover:underline">Email</a>
+        <a data-github-link href="#" target="_blank" rel="noopener noreferrer" class="hover:underline">GitHub ↗</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =====================================
+       MAIN CONTENT STAGE
+       ===================================== -->
+  <main class="stage-3d flex-1 w-full max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+
+    <!-- 1. HOME (FIRST INTERFACE) -->
+    <section id="section-home" class="page-section">
+      <div class="min-h-[68vh] flex flex-col items-center justify-center text-center">
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight mb-8 text-[var(--text)]">
+          Skills which changes the world.
+        </h1>
+
+        <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-full overflow-hidden border-2 border-[var(--border-strong)] p-1 bg-[var(--surface)] shadow-md mb-6">
+          <img
+            data-profile-img
+            src=""
+            alt="Ronak Rupela"
+            class="w-full h-full rounded-full object-cover object-center grayscale-[15%]"
+          />
+        </div>
+
+        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[var(--text)] mb-4">
+          Ronak Rupela
+        </h2>
+
+        <p class="max-w-xl text-sm sm:text-base text-[var(--text-muted)] leading-relaxed mb-8">
+          A IT sector student with skill of BCA + MCA Integrated ahead to build something changes the world
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button data-nav="projects" class="btn-mono btn-mono-primary">
+            View Projects
+          </button>
+          <button data-nav="contact" class="btn-mono btn-mono-secondary">
+            Contact Me
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT -->
+    <section id="section-about" class="page-section">
+      <div class="mb-10 border-b border-[var(--border)] pb-5">
+        <p class="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">Profile</p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-1">About Me</h2>
+      </div>
+
+      <div class="mono-card p-6 sm:p-10">
+        <div class="flex flex-col md:flex-row items-center md:items-start gap-8">
+          <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden border-2 border-[var(--border-strong)] p-1 flex-shrink-0">
+            <img data-profile-img src="" alt="Ronak Rupela" class="w-full h-full rounded-full object-cover grayscale-[15%]" />
+          </div>
+          <div class="text-center md:text-left">
+            <h3 class="text-2xl sm:text-3xl font-bold tracking-tight mb-1">Ronak Rupela</h3>
+            <p class="text-sm font-medium text-[var(--text-muted)] mb-5">IT Sector Student • BCA + MCA Integrated</p>
+            <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
+              I am a dedicated IT sector student pursuing my <strong class="text-[var(--text)]">BCA + MCA Integrated</strong> degree, focused on building strong fundamentals in programming and modern web development. I work with C, C++, Java, HTML, and CSS to turn practical ideas into clean, reliable, and well-structured software. My goal is to continuously sharpen my technical skills and build meaningful applications that solve real-world problems and contribute positively to the world.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SKILLS -->
+    <section id="section-skills" class="page-section">
+      <div class="mb-10 border-b border-[var(--border)] pb-5">
+        <p class="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">Technical Stack</p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-1">Skills</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- C Language -->
+        <div class="mono-card mono-card-interactive p-6">
+          <div class="inline-block px-2.5 py-1 rounded border border-[var(--border)] text-xs font-bold mb-4">C</div>
+          <h3 class="text-lg font-bold mb-3">C Language</h3>
+          <div class="space-y-3 text-sm text-[var(--text-muted)] leading-relaxed">
+            <p><strong class="text-[var(--text)]">What it is used for:</strong> Procedural programming, system-level logic, memory management, and foundational algorithms.</p>
+            <p><strong class="text-[var(--text)]">How I use it in my projects:</strong> Building modular console applications like a Shopping Bill Calculator, menu-driven tools, and file-handling programs.</p>
+          </div>
+        </div>
+
+        <!-- C++ -->
+        <div class="mono-card mono-card-interactive p-6">
+          <div class="inline-block px-2.5 py-1 rounded border border-[var(--border)] text-xs font-bold mb-4">C++</div>
+          <h3 class="text-lg font-bold mb-3">C++</h3>
+          <div class="space-y-3 text-sm text-[var(--text-muted)] leading-relaxed">
+            <p><strong class="text-[var(--text)]">What it is used for:</strong> Object-Oriented Programming (OOP), data structures, high-performance software, and competitive problem solving.</p>
+            <p><strong class="text-[var(--text)]">How I use it in my projects:</strong> Designing structured programs with classes, inheritance, and efficient logic for academic systems.</p>
+          </div>
+        </div>
+
+        <!-- HTML -->
+        <div class="mono-card mono-card-interactive p-6">
+          <div class="inline-block px-2.5 py-1 rounded border border-[var(--border)] text-xs font-bold mb-4">HTML5</div>
+          <h3 class="text-lg font-bold mb-3">HTML</h3>
+          <div class="space-y-3 text-sm text-[var(--text-muted)] leading-relaxed">
+            <p><strong class="text-[var(--text)]">What it is used for:</strong> Defining the semantic structure, layout hierarchy, forms, links, and media of web pages.</p>
+            <p><strong class="text-[var(--text)]">How I use it in my projects:</strong> Building clean, accessible multi-section portfolios, booking interfaces, and structured web applications.</p>
+          </div>
+        </div>
+
+        <!-- JAVA -->
+        <div class="mono-card mono-card-interactive p-6">
+          <div class="inline-block px-2.5 py-1 rounded border border-[var(--border)] text-xs font-bold mb-4">JAVA</div>
+          <h3 class="text-lg font-bold mb-3">JAVA</h3>
+          <div class="space-y-3 text-sm text-[var(--text-muted)] leading-relaxed">
+            <p><strong class="text-[var(--text)]">What it is used for:</strong> Cross-platform OOP development, enterprise backends, desktop tools, and Android applications.</p>
+            <p><strong class="text-[var(--text)]">How I use it in my projects:</strong> Writing scalable, exception-safe object-oriented modules and preparing for backend software engineering.</p>
+          </div>
+        </div>
+
+        <!-- CSS -->
+        <div class="mono-card mono-card-interactive p-6 md:col-span-2 lg:col-span-1">
+          <div class="inline-block px-2.5 py-1 rounded border border-[var(--border)] text-xs font-bold mb-4">CSS3</div>
+          <h3 class="text-lg font-bold mb-3">CSS</h3>
+          <div class="space-y-3 text-sm text-[var(--text-muted)] leading-relaxed">
+            <p><strong class="text-[var(--text)]">What it is used for:</strong> Visual styling, responsive Grid/Flexbox layouts, dark/light themes, typography, and subtle UI transitions.</p>
+            <p><strong class="text-[var(--text)]">How I use it in my projects:</strong> Crafting crisp, mobile-friendly monochrome interfaces with smooth, glitch-free transitions and balanced spacing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CERTIFICATES -->
+    <section id="section-certificates" class="page-section">
+      <div class="mb-10 border-b border-[var(--border)] pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">Credentials</p>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-1">Certificates</h2>
+        </div>
+        <a data-github-link href="#" target="_blank" rel="noopener noreferrer" class="btn-mono btn-mono-secondary self-start sm:self-auto">
+          View on GitHub ↗
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="mono-card mono-card-interactive overflow-hidden">
+          <div class="p-5 bg-[var(--bg-subtle)] border-b border-[var(--border)] flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">Cisco / NPTEL</span>
+            <span class="text-xs font-bold px-2 py-0.5 border border-[var(--border)] rounded">C</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-base mb-1">C Language Essentials</h3>
+            <p class="text-xs text-[var(--text-muted)] mb-4">Structured programming, pointers, arrays, and file handling.</p>
+            <a data-github-link href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold underline underline-offset-4 hover:opacity-70">Verify via GitHub ↗</a>
+          </div>
+        </div>
+
+        <div class="mono-card mono-card-interactive overflow-hidden">
+          <div class="p-5 bg-[var(--bg-subtle)] border-b border-[var(--border)] flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">Microsoft / Coursera</span>
+            <span class="text-xs font-bold px-2 py-0.5 border border-[var(--border)] rounded">C++</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-base mb-1">Object-Oriented C++</h3>
+            <p class="text-xs text-[var(--text-muted)] mb-4">Classes, inheritance, polymorphism, and STL fundamentals.</p>
+            <a data-github-link href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold underline underline-offset-4 hover:opacity-70">Verify via GitHub ↗</a>
+          </div>
+        </div>
+
+        <div class="mono-card mono-card-interactive overflow-hidden">
+          <div class="p-5 bg-[var(--bg-subtle)] border-b border-[var(--border)] flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">Meta / W3C</span>
+            <span class="text-xs font-bold px-2 py-0.5 border border-[var(--border)] rounded">HTML</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-base mb-1">HTML5 Web Foundations</h3>
+            <p class="text-xs text-[var(--text-muted)] mb-4">Semantic markup, forms, accessibility, and modern structure.</p>
+            <a data-github-link href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold underline underline-offset-4 hover:opacity-70">Verify via GitHub ↗</a>
+          </div>
+        </div>
+
+        <div class="mono-card mono-card-interactive overflow-hidden">
+          <div class="p-5 bg-[var(--bg-subtle)] border-b border-[var(--border)] flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">Oracle</span>
+            <span class="text-xs font-bold px-2 py-0.5 border border-[var(--border)] rounded">JAVA</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-base mb-1">Java Foundations</h3>
+            <p class="text-xs text-[var(--text-muted)] mb-4">Core Java syntax, OOP architecture, and exception handling.</p>
+            <a data-github-link href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold underline underline-offset-4 hover:opacity-70">Verify via GitHub ↗</a>
+          </div>
+        </div>
+
+        <div class="mono-card mono-card-interactive overflow-hidden sm:col-span-2 lg:col-span-1">
+          <div class="p-5 bg-[var(--bg-subtle)] border-b border-[var(--border)] flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">Google</span>
+            <span class="text-xs font-bold px-2 py-0.5 border border-[var(--border)] rounded">CSS</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-base mb-1">Responsive CSS Design</h3>
+            <p class="text-xs text-[var(--text-muted)] mb-4">Flexbox, Grid, typography systems, and responsive layouts.</p>
+            <a data-github-link href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold underline underline-offset-4 hover:opacity-70">Verify via GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PROJECTS -->
+    <section id="section-projects" class="page-section">
+      <div class="mb-10 border-b border-[var(--border)] pb-5">
+        <p class="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">Selected Work</p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-1">Projects</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="mono-card mono-card-interactive p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2">C Language</p>
+            <h3 class="text-xl font-bold mb-3">Modular Shopping Bill Calculator</h3>
+            <p class="text-sm text-[var(--text-muted)] leading-relaxed mb-6">
+              A structured C program designed with modular functions to handle dynamic item entries, quantity pricing, discount/tax calculation, and formatted receipt output.
+            </p>
+          </div>
+          <a data-github-link href="#" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold underline underline-offset-4 hover:opacity-70">
+            View source on GitHub ↗
+          </a>
+        </div>
+
+        <div class="mono-card mono-card-interactive p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2">HTML • CSS • JS</p>
+            <h3 class="text-xl font-bold mb-3">QuickCourt — Sports Ground Booking</h3>
+            <p class="text-sm text-[var(--text-muted)] leading-relaxed mb-6">
+              A web-based sports ground booking concept enabling players to browse local courts, compare available time slots, and submit reservations through a clean interface.
+            </p>
+          </div>
+          <a data-github-link href="#" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold underline underline-offset-4 hover:opacity-70">
+            View source on GitHub ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. GITHUB -->
+    <section id="section-github" class="page-section">
+      <div class="mb-10 border-b border-[var(--border)] pb-5">
+        <p class="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">Open Source</p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-1">GitHub</h2>
+      </div>
+
+      <div class="mono-card p-8 sm:p-10 max-w-2xl mx-auto text-center">
+        <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-[var(--border-strong)] p-1 mx-auto mb-5">
+          <img data-profile-img src="" alt="Ronak Rupela GitHub" class="w-full h-full rounded-full object-cover grayscale-[15%]" />
+        </div>
+        <h3 class="text-2xl font-bold mb-2">Ronak Rupela</h3>
+        <p class="text-sm text-[var(--text-muted)] max-w-md mx-auto mb-6">
+          Browse my repositories, coursework, C/C++/Java practice modules, and frontend web projects.
+        </p>
+        <a data-github-link href="#" target="_blank" rel="noopener noreferrer" class="btn-mono btn-mono-primary">
+          Open GitHub Profile ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- 7. FUTURE -->
+    <section id="section-future" class="page-section">
+      <div class="mb-10 border-b border-[var(--border)] pb-5">
+        <p class="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">Direction</p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-1">Future Goals</h2>
+      </div>
+
+      <div class="space-y-4 max-w-3xl">
+        <div class="mono-card p-6 flex gap-5">
+          <span class="text-sm font-bold text-[var(--text-muted)] pt-0.5">01</span>
+          <div>
+            <h3 class="font-bold text-base mb-1">Full-Stack Software Development</h3>
+            <p class="text-sm text-[var(--text-muted)]">Expand into modern web frameworks, backend APIs, and relational/NoSQL databases.</p>
+          </div>
+        </div>
+        <div class="mono-card p-6 flex gap-5">
+          <span class="text-sm font-bold text-[var(--text-muted)] pt-0.5">02</span>
+          <div>
+            <h3 class="font-bold text-base mb-1">Real-World Problem Solving</h3>
+            <p class="text-sm text-[var(--text-muted)]">Build practical software products that simplify everyday tasks and create measurable value.</p>
+          </div>
+        </div>
+        <div class="mono-card p-6 flex gap-5">
+          <span class="text-sm font-bold text-[var(--text-muted)] pt-0.5">03</span>
+          <div>
+            <h3 class="font-bold text-base mb-1">Continuous Technical Mastery</h3>
+            <p class="text-sm text-[var(--text-muted)]">Strengthen data structures, system design, and cloud fundamentals throughout BCA + MCA.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CAREER -->
+    <section id="section-career" class="page-section">
+      <div class="mb-10 border-b border-[var(--border)] pb-5">
+        <p class="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">Roadmap</p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-1">Career</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="mono-card p-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2">Current</p>
+          <h3 class="font-bold text-lg mb-2">BCA + MCA Integrated</h3>
+          <p class="text-sm text-[var(--text-muted)]">Building core programming skills across C, C++, Java, HTML, and CSS alongside academic projects.</p>
+        </div>
+        <div class="mono-card p-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2">Next Step</p>
+          <h3 class="font-bold text-lg mb-2">Software Engineer</h3>
+          <p class="text-sm text-[var(--text-muted)]">Contributing to production applications, collaborating in engineering teams, and shipping clean code.</p>
+        </div>
+        <div class="mono-card p-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2">Long Term</p>
+          <h3 class="font-bold text-lg mb-2">Product Builder</h3>
+          <p class="text-sm text-[var(--text-muted)]">Designing and leading impactful technology platforms that make a lasting difference.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. GALLERY -->
+    <section id="section-gallery" class="page-section">
+      <div class="mb-10 border-b border-[var(--border)] pb-5">
+        <p class="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">Snapshots</p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-1">Gallery</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="gallery-item mono-card mono-card-interactive overflow-hidden cursor-pointer" data-caption="Minimalist Portfolio — Ronak Rupela">
+          <div class="h-44 bg-[var(--bg-subtle)] border-b border-[var(--border)] flex items-center justify-center p-6 text-center font-semibold text-sm">
+            Portfolio Interface
+          </div>
+          <div class="p-4 text-xs font-medium text-[var(--text-muted)]">Monochrome Web Design</div>
+        </div>
+        <div class="gallery-item mono-card mono-card-interactive overflow-hidden cursor-pointer" data-caption="Modular Shopping Bill Calculator (C Language)">
+          <div class="h-44 bg-[var(--bg-subtle)] border-b border-[var(--border)] flex items-center justify-center p-6 text-center font-semibold text-sm">
+            Shopping Bill Calculator
+          </div>
+          <div class="p-4 text-xs font-medium text-[var(--text-muted)]">C Console Project</div>
+        </div>
+        <div class="gallery-item mono-card mono-card-interactive overflow-hidden cursor-pointer" data-caption="QuickCourt — Sports Ground Booking Concept">
+          <div class="h-44 bg-[var(--bg-subtle)] border-b border-[var(--border)] flex items-center justify-center p-6 text-center font-semibold text-sm">
+            QuickCourt Concept
+          </div>
+          <div class="p-4 text-xs font-medium text-[var(--text-muted)]">Web App UI</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. CONTACT -->
+    <section id="section-contact" class="page-section">
+      <div class="mb-10 border-b border-[var(--border)] pb-5">
+        <p class="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">Connect</p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-1">Contact</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+        <div class="lg:col-span-2 space-y-4">
+          <div class="mono-card p-6">
+            <h3 class="font-bold text-sm uppercase tracking-wider mb-2">Email Contact Information</h3>
+            <a data-email-link href="mailto:ronakrupela@example.com" id="contact-email-text" class="text-sm font-medium underline underline-offset-4 break-all hover:opacity-70">
+              ronakrupela@example.com
+            </a>
+          </div>
+          <div class="mono-card p-6">
+            <h3 class="font-bold text-sm uppercase tracking-wider mb-2">GitHub</h3>
+            <a data-github-link href="#" target="_blank" rel="noopener noreferrer" class="text-sm font-medium underline underline-offset-4 hover:opacity-70">
+              Visit GitHub Profile ↗
+            </a>
+          </div>
+        </div>
+
+        <form id="contact-form" class="lg:col-span-3 mono-card p-6 sm:p-8 space-y-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-1.5">Name</label>
+            <input type="text" required placeholder="Your name" class="w-full px-3.5 py-2.5 rounded-md border border-[var(--border)] bg-[var(--bg)] text-sm focus:outline-none focus:border-[var(--border-strong)]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-1.5">Email</label>
+            <input type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-md border border-[var(--border)] bg-[var(--bg)] text-sm focus:outline-none focus:border-[var(--border-strong)]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-1.5">Message</label>
+            <textarea rows="4" required placeholder="Write your message..." class="w-full px-3.5 py-2.5 rounded-md border border-[var(--border)] bg-[var(--bg)] text-sm focus:outline-none focus:border-[var(--border-strong)] resize-none"></textarea>
+          </div>
+          <button type="submit" class="btn-mono btn-mono-primary w-full">
+            Send Message
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================
+       PERSISTENT FOOTER (ON EVERY PAGE)
+       ===================================== -->
+  <footer class="border-t border-[var(--border)] bg-[var(--bg)]">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
+      <p class="text-[var(--text-muted)]">© <span id="current-year"></span> Ronak Rupela</p>
+      <div class="flex items-center gap-5 font-medium">
+        <a data-email-link href="mailto:ronakrupela@example.com" class="hover:underline underline-offset-4">
+          Email Contact Information
+        </a>
+        <a data-github-link href="#" target="_blank" rel="noopener noreferrer" class="hover:underline underline-offset-4">
+          GitHub ↗
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-5">
+    <div class="mono-card max-w-md w-full p-6 relative text-center">
+      <button id="lightbox-close" class="absolute top-3 right-3 w-8 h-8 rounded border border-[var(--border)] flex items-center justify-center text-sm cursor-pointer">✕</button>
+      <div id="lightbox-title" class="h-44 rounded-md bg-[var(--bg-subtle)] border border-[var(--border)] flex items-center justify-center font-bold text-lg mb-4">
+        Preview
+      </div>
+      <p id="lightbox-caption" class="text-sm text-[var(--text-muted)]"></p>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 mono-card px-5 py-3 text-sm font-semibold">
+    Message sent.
+  </div>
+
+  <!-- =====================================
+       EASY CONFIGURATION & LOGIC
+       ===================================== -->
+  <script>
+    // >>> REPLACE WITH YOUR REAL PHOTO, GITHUB URL, AND EMAIL <<<
+    const PROFILE_PHOTO_URL = "https://placehold.co/400x400/111111/ffffff?text=RR";
+    const GITHUB_PROFILE_URL = "https://github.com/ronakrupela";
+    const EMAIL_ADDRESS = "ronakrupela@example.com";
+
+    // Apply config across the site
+    document.querySelectorAll("[data-profile-img]").forEach((img) => {
+      img.src = PROFILE_PHOTO_URL;
+      img.onerror = () => {
+        img.src = "https://placehold.co/400x400/111111/ffffff?text=RR";
+      };
+    });
+    document.querySelectorAll("[data-github-link]").forEach((a) => {
+      a.href = GITHUB_PROFILE_URL;
+    });
+    document.querySelectorAll("[data-email-link]").forEach((a) => {
+      a.href = `mailto:${EMAIL_ADDRESS}`;
+    });
+    const emailText = document.getElementById("contact-email-text");
+    if (emailText) emailText.textContent = EMAIL_ADDRESS;
+    document.getElementById("current-year").textContent = new Date().getFullYear();
+
+    // Theme Toggle (Crisp Black/White Light & Dark Mode)
+    const htmlEl = document.documentElement;
+    const themeBtn = document.getElementById("theme-toggle-btn");
+    const themeIcon = document.getElementById("theme-icon");
+    const themeLabel = document.getElementById("theme-label");
+
+    function updateThemeUI() {
+      const isDark = htmlEl.classList.contains("dark");
+      themeIcon.textContent = isDark ? "☀" : "☾";
+      themeLabel.textContent = isDark ? "Light" : "Dark";
+    }
+    themeBtn.addEventListener("click", () => {
+      htmlEl.classList.toggle("dark");
+      updateThemeUI();
+    });
+    updateThemeUI();
+
+    // Drawer Toggle
+    const menuBtn = document.getElementById("menu-toggle-btn");
+    const closeBtn = document.getElementById("menu-close-btn");
+    const drawer = document.getElementById("nav-drawer");
+    const backdrop = document.getElementById("drawer-backdrop");
+
+    function openDrawer() {
+      drawer.classList.add("open");
+      backdrop.classList.remove("hidden");
+      requestAnimationFrame(() => backdrop.classList.remove("opacity-0"));
+    }
+    function closeDrawer() {
+      drawer.classList.remove("open");
+      backdrop.classList.add("opacity-0");
+      setTimeout(() => backdrop.classList.add("hidden"), 200);
+    }
+    menuBtn.addEventListener("click", openDrawer);
+    closeBtn.addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", closeDrawer);
+
+    // Smooth View Switching
+    let currentSection = "home";
+    let isTransitioning = false;
+
+    function navigateTo(sectionId) {
+      if (isTransitioning || sectionId === currentSection) {
+        closeDrawer();
+        return;
+      }
+      const nextEl = document.getElementById(`section-${sectionId}`);
+      const prevEl = document.getElementById(`section-${currentSection}`);
+      if (!nextEl || !prevEl) return;
+
+      isTransitioning = true;
+      closeDrawer();
+
+      document.querySelectorAll(".drawer-link").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.nav === sectionId);
+      });
+
+      prevEl.classList.remove("visible");
+
+      setTimeout(() => {
+        prevEl.classList.remove("active");
+        nextEl.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "instant" });
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            nextEl.classList.add("visible");
+            currentSection = sectionId;
+            isTransitioning = false;
+          });
+        });
+      }, 220);
+    }
+
+    document.querySelectorAll("[data-nav]").forEach((el) => {
+      el.addEventListener("click", () => navigateTo(el.dataset.nav));
+    });
+
+    // Initialize Home
+    const homeEl = document.getElementById("section-home");
+    homeEl.classList.add("active");
+    requestAnimationFrame(() => homeEl.classList.add("visible"));
+    document.querySelector('.drawer-link[data-nav="home"]')?.classList.add("active");
+
+    // Contact Form Toast
+    const contactForm = document.getElementById("contact-form");
+    const toast = document.getElementById("toast");
+    contactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      contactForm.reset();
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 3000);
+    });
+
+    // Gallery Lightbox
+    const lightbox = document.getElementById("lightbox");
+    const lightboxTitle = document.getElementById("lightbox-title");
+    const lightboxCaption = document.getElementById("lightbox-caption");
+    document.querySelectorAll(".gallery-item").forEach((item) => {
+      item.addEventListener("click", () => {
+        lightboxTitle.textContent = item.querySelector("div").textContent.trim();
+        lightboxCaption.textContent = item.dataset.caption;
+        lightbox.classList.add("open");
+      });
+    });
+    document.getElementById("lightbox-close").addEventListener("click", () => lightbox.classList.remove("open"));
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.classList.remove("open");
+    });
+  </script>
+</body>
+</html>
